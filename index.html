@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Dukaan</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B2250">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&display=swap">
+<style>
+:root{--bg:#F3F5FA;--card:#fff;--ink:#1B2250;--tx:#1d2033;--mu:#5d6280;--ln:#dde1ee;--gold:#E8A317;--red:#B3362E;--grn:#2E7D5B;--redbg:#f8e6e4;--grnbg:#e2f1ea;--ambbg:#fbf0d6;--ongold:#3a2a00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1122;--card:#181c36;--ink:#aab4ff;--tx:#e8eaf6;--mu:#9aa0c4;--ln:#2a2f55;--gold:#F0B73A;--red:#f0877e;--grn:#6fcf9f;--redbg:#3a1f22;--grnbg:#173226;--ambbg:#3a2f12;--ongold:#3a2a00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1122;--card:#181c36;--ink:#aab4ff;--tx:#e8eaf6;--mu:#9aa0c4;--ln:#2a2f55;--gold:#F0B73A;--red:#f0877e;--grn:#6fcf9f;--redbg:#3a1f22;--grnbg:#173226;--ambbg:#3a2f12;--ongold:#3a2a00;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:'Mukta',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.45}
+.app{max-width:520px;margin:0 auto;padding:0 14px 92px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 2px 10px}
+h1{font-size:20px;margin:0;font-weight:600;color:var(--ink)}
+h2{font-size:17px;margin:18px 0 8px;font-weight:600}
+.sub{color:var(--mu);font-size:13px;margin:0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big{font-size:26px;font-weight:600;line-height:1.1}
+button,.btn{font:inherit;font-size:14px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block;min-height:40px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pri{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:600}
+.gold{background:var(--gold);color:var(--ongold);border-color:var(--gold);font-weight:600}
+input,select{font:inherit;font-size:15px;width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);min-height:40px}
+.sw{height:64px;border-radius:8px 8px 0 0}
+.pc{border:1px solid var(--ln);border-radius:10px;background:var(--card);overflow:hidden}
+.pc div.b{padding:8px 10px}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;display:inline-block}
+.ok{background:var(--grnbg);color:var(--grn)}.bad{background:var(--redbg);color:var(--red)}.mid{background:var(--ambbg);color:var(--tx)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{border:0;border-radius:0;background:none;padding:10px 4px;color:var(--mu);font-size:13px}
+nav button[aria-current="true"]{color:var(--ink);font-weight:600;box-shadow:inset 0 3px 0 var(--gold)}
+.hd{background:var(--ink);color:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;background-image:radial-gradient(circle,rgba(255,255,255,.14) 1.5px,transparent 2px);background-size:14px 14px}
+.hd .sub{color:inherit;opacity:.85}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:4px 0;text-align:left}td:last-child,th:last-child{text-align:right}
+.msg{background:var(--ambbg);border-radius:8px;padding:8px 10px;font-size:14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.f{display:grid;gap:8px;margin-top:6px}
+.sp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><h1>Digital Dukaan</h1><p class="sub" id="who">Ramesh Textiles, Surat</p></div><button id="lg" data-a="lang" aria-label="Change language">हिं / EN</button></header>
+<main id="v"></main>
+</div>
+<nav><div id="nv"></div></nav>
+<script>
+var T={en:{home:'Home',catalog:'Catalog',orders:'Orders',udhaar:'Udhaar',due:'Money due',open:'Open orders'},hi:{home:'होम',catalog:'कैटलॉग',orders:'ऑर्डर',udhaar:'उधार',due:'बकाया रकम',open:'चालू ऑर्डर'}};
+var TR=[['VRL Logistics',1450,'2 days'],['Gati',1620,'1 day'],['Local tempo',900,'3 days']];
+var D={lang:'en',tab:'home',msg:'',inv:0,
+products:[{id:1,n:'Silk saree, magenta',p:850,u:'pc',min:10,c:'#B4457A',on:1},{id:2,n:'Cotton, navy',p:120,u:'m',min:50,c:'#2F6F8F',on:1},{id:3,n:'Georgette, mustard',p:95,u:'m',min:100,c:'#D9A441',on:1},{id:4,n:'Rayon, green',p:70,u:'m',min:100,c:'#5E8C61',on:0}],
+orders:[{id:101,b:'Anil Kapoor Fashions',st:'new',items:[{n:'Cotton, navy',q:200,p:120}]},{id:102,b:'Mehta Textile Traders',st:'conf',items:[{n:'Silk saree, magenta',q:20,p:850}]},{id:103,b:'Shree Ganesh Garments',st:'new',items:[{n:'Georgette, mustard',q:300,p:95}]}],
+buyers:[{n:'Shree Ganesh Garments',due:120000,late:22,trust:54},{n:'Anil Kapoor Fashions',due:82500,late:-3,trust:78},{n:'Mehta Textile Traders',due:140000,late:0,trust:92}]};
+var S=D;
+try{var r=localStorage.getItem('dd1');if(r){S=JSON.parse(r)}}catch(e){S=D}
+function save(){try{localStorage.setItem('dd1',JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function t(k){return (T[S.lang]||T.en)[k]||k}
+function tot(o){return o.items.reduce(function(a,i){return a+i.q*i.p},0)}
+function wa(txt){return 'https://wa.me/?text='+encodeURIComponent(txt)}
+function totalDue(){return S.buyers.reduce(function(a,b){return a+b.due},0)}
+function home(){
+ var open=S.orders.filter(function(o){return o.st!=='done'}).length;
+ return (S.msg?'<div class="msg" role="status">'+esc(S.msg)+'</div>':'')+
+ '<div class="hd"><p class="sub">'+t('due')+'</p><p class="big">'+fmt(totalDue())+'</p></div>'+
+ '<div class="grid"><div class="card"><p class="sub">'+t('open')+'</p><p class="big">'+open+'</p></div><div class="card"><p class="sub">'+t('catalog')+'</p><p class="big">'+S.products.length+'</p></div></div>'+
+ '<h2>Quick add by voice or text</h2><div class="card"><div class="row"><input id="cmd" placeholder="Add 50 meter cotton at 120" aria-label="Command"><button data-a="mic" aria-label="Speak a command">Mic</button></div><div class="sp"><button class="pri" data-a="cmd">Add product</button></div><p class="sub" style="margin-top:8px">Format: add 50 meter cotton at 120</p></div>'+
+ '<h2>Next to do</h2>'+S.orders.filter(function(o){return o.st==='new'}).map(function(o){return '<div class="card row"><div><b>'+esc(o.b)+'</b><p class="sub">New order · '+fmt(tot(o))+'</p></div><button data-a="tab" data-v="orders">Review</button></div>'}).join('')||'<p class="sub">No new orders right now.</p>'}
+function catalog(){
+ var txt='Ramesh Textiles catalog:\n'+S.products.filter(function(p){return p.on}).map(function(p){return '- '+p.n+': '+fmt(p.p)+'/'+p.u+', min '+p.min+' '+p.u}).join('\n');
+ return '<a class="btn pri" style="width:100%;text-align:center" target="_blank" rel="noopener" href="'+wa(txt)+'">Share catalog on WhatsApp</a>'+
+ '<div class="card" style="margin-top:10px"><details><summary>Add product</summary><div class="f"><input id="pn" placeholder="Fabric name, e.g. Linen, white" aria-label="Fabric name"><div class="grid"><input id="pp" type="number" inputmode="numeric" placeholder="Price ₹" aria-label="Price"><input id="pm" type="number" inputmode="numeric" placeholder="Minimum order" aria-label="Minimum order"></div><select id="pu" aria-label="Unit"><option value="m">per meter</option><option value="pc">per piece</option></select><button class="pri" data-a="add">Save product</button></div></details></div>'+
+ '<div class="grid">'+S.products.map(function(p){return '<div class="pc"><div class="sw" style="background:'+p.c+'"></div><div class="b"><b style="font-size:14px">'+esc(p.n)+'</b><p class="sub">'+fmt(p.p)+'/'+p.u+' · min '+p.min+'</p><div class="row" style="margin-top:6px"><span class="pill '+(p.on?'ok':'bad')+'">'+(p.on?'In stock':'Out')+'</span><button style="padding:4px 8px;min-height:32px;font-size:12px" data-a="tog" data-id="'+p.id+'">Toggle</button></div></div></div>'}).join('')+'</div>'}
+function invoice(o){
+ var s=tot(o),g=s*0.05;
+ return '<div class="card" style="background:var(--bg)"><b>Tax invoice #INV-'+o.id+'</b><p class="sub">'+esc(o.b)+'</p><table>'+o.items.map(function(i){return '<tr><td>'+esc(i.n)+' × '+i.q+'</td><td>'+fmt(i.q*i.p)+'</td></tr>'}).join('')+'<tr><td>GST 5%</td><td>'+fmt(g)+'</td></tr><tr><td><b>Total</b></td><td><b>'+fmt(s+g)+'</b></td></tr></table><div class="sp"><a class="btn gold" target="_blank" rel="noopener" href="'+wa('Invoice INV-'+o.id+' from Ramesh Textiles for '+o.b+': '+fmt(s+g)+' incl. GST 5%')+'">Send on WhatsApp</a><button data-a="inv" data-id="0">Close</button></div></div>'}
+function orders(){
+ var L={new:'New',conf:'Confirmed',disp:'Dispatched',done:'Delivered'};
+ return S.orders.slice().reverse().map(function(o){
+  var a='';
+  if(o.st==='new')a='<button class="pri" data-a="acc" data-id="'+o.id+'">Accept</button><button data-a="rej" data-id="'+o.id+'">Reject</button>';
+  if(o.st==='conf')a='<select id="tr'+o.id+'" aria-label="Transporter">'+TR.map(function(x,i){return '<option value="'+i+'">'+x[0]+' · '+fmt(x[1])+' · '+x[2]+'</option>'}).join('')+'</select><button class="pri" data-a="ship" data-id="'+o.id+'">Book transport</button>';
+  if(o.st==='disp')a='<button class="pri" data-a="done" data-id="'+o.id+'">Mark delivered</button>';
+  return '<div class="card"><div class="row"><b>'+esc(o.b)+'</b><span class="pill '+(o.st==='done'?'ok':o.st==='new'?'mid':'ok')+'">'+L[o.st]+'</span></div><p class="sub">'+o.items.map(function(i){return esc(i.n)+' × '+i.q}).join(', ')+' · '+fmt(tot(o))+'</p>'+(o.lr?'<p class="sub">Lorry receipt '+o.lr+' · '+esc(o.tn)+'</p>':'')+'<div class="sp">'+a+(o.st!=='new'?'<button data-a="inv" data-id="'+o.id+'">Invoice</button>':'')+'</div>'+(S.inv===o.id?invoice(o):'')+'</div>'}).join('')||'<p class="sub">No orders yet. Share your catalog to get the first one.</p>'}
+function udhaar(){
+ return '<div class="hd"><p class="sub">Total outstanding</p><p class="big">'+fmt(totalDue())+'</p></div>'+S.buyers.map(function(b,i){
+  var c=b.late>7?'bad':b.late>0?'mid':'ok',l=b.late>0?b.late+' days late':b.late===0?'On time':'Due in '+(-b.late)+' days';
+  var msg=S.lang==='hi'?'नमस्ते '+b.n+', '+fmt(b.due)+' का भुगतान बाकी है। कृपया UPI से भेज दें। - Ramesh Textiles':'Hello '+b.n+', a payment of '+fmt(b.due)+' is pending. Please send it by UPI. - Ramesh Textiles';
+  return '<div class="card"><div class="row"><div><b>'+esc(b.n)+'</b><p class="sub"><span class="pill '+c+'">'+l+'</span> Trust '+b.trust+'</p></div><div class="big" style="font-size:18px">'+fmt(b.due)+'</div></div><div class="sp"><a class="btn gold" target="_blank" rel="noopener" href="'+wa(msg)+'">Remind on WhatsApp</a></div><div class="row" style="margin-top:8px"><input id="py'+i+'" type="number" inputmode="numeric" placeholder="Amount received ₹" aria-label="Amount received"><button data-a="pay" data-id="'+i+'">Record</button></div></div>'}).join('')}
+function render(){
+ var v=document.getElementById('v');
+ v.innerHTML={home:home,catalog:catalog,orders:orders,udhaar:udhaar}[S.tab]();
+ document.getElementById('nv').innerHTML=['home','catalog','orders','udhaar'].map(function(k){return '<button data-a="tab" data-v="'+k+'"'+(S.tab===k?' aria-current="true"':'')+'>'+t(k)+'</button>'}).join('');
+ document.documentElement.lang=S.lang==='hi'?'hi':'en';
+}
+function addP(n,p,min,u){S.products.push({id:Date.now(),n:n,p:p,u:u,min:min,c:['#B4457A','#2F6F8F','#D9A441','#5E8C61','#7A5AA6'][S.products.length%5],on:1})}
+function runCmd(txt){
+ var m=/add\s+(\d+)\s*(?:m|mtr|meter|metre|meters)?\s+([a-z][a-z ,]*?)\s+(?:at|@|for)\s*₹?\s*(\d+)/i.exec(txt||'');
+ if(!m){S.msg='Couldn’t read that. Try: add 50 meter cotton at 120';return}
+ var n=m[2].trim();n=n.charAt(0).toUpperCase()+n.slice(1);
+ addP(n,+m[3],+m[1],'m');S.msg=n+' added at '+fmt(+m[3])+' per meter.';
+}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-a]');if(!el)return;
+ var a=el.dataset.a,id=+el.dataset.id,o;
+ if(a!=='mic')S.msg='';
+ if(a==='tab'){S.tab=el.dataset.v;S.inv=0}
+ else if(a==='lang'){S.lang=S.lang==='en'?'hi':'en'}
+ else if(a==='tog'){S.products.forEach(function(p){if(p.id===id)p.on=p.on?0:1})}
+ else if(a==='add'){var n=document.getElementById('pn').value.trim(),p=+document.getElementById('pp').value,mn=+document.getElementById('pm').value;if(!n||!p){S.msg='Enter a fabric name and price.';S.tab='home'}else{addP(n,p,mn||1,document.getElementById('pu').value)}}
+ else if(a==='cmd'){runCmd(document.getElementById('cmd').value)}
+ else if(a==='mic'){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){S.msg='Voice isn’t supported on this device. Type the command instead.'}else{var r=new R();r.lang='en-IN';r.onresult=function(ev){var s=ev.results[0][0].transcript;runCmd(s);save();render()};r.onerror=function(){S.msg='Couldn’t hear that. Try again or type it.';render()};try{r.start();S.msg='Listening…'}catch(x){S.msg='Voice isn’t available right now.'}}}
+ else if(a==='acc'){S.orders.forEach(function(x){if(x.id===id){x.st='conf';S.buyers.forEach(function(b){if(b.n===x.b)b.due+=tot(x)*1.05})}})}
+ else if(a==='rej'){S.orders=S.orders.filter(function(x){return x.id!==id})}
+ else if(a==='ship'){var tr=TR[+document.getElementById('tr'+id).value];S.orders.forEach(function(x){if(x.id===id){x.st='disp';x.tn=tr[0];x.lr='LR'+(10000+Math.floor(Math.random()*89999))}})}
+ else if(a==='done'){S.orders.forEach(function(x){if(x.id===id)x.st='done'})}
+ else if(a==='inv'){S.inv=id}
+ else if(a==='pay'){var amt=+document.getElementById('py'+id).value;if(amt>0){S.buyers[id].due=Math.max(0,S.buyers[id].due-amt);if(S.buyers[id].due===0)S.buyers[id].late=0}}
+ save();render();
+});
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
